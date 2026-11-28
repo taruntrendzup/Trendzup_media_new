@@ -1,0 +1,229 @@
+.about-section {
+  min-height: 100svh;
+  padding: clamp(42px, 5vw, 76px) clamp(24px, 2.2vw, 40px) 90px;
+  box-sizing: border-box;
+  overflow: hidden;
+  color: #080808;
+  background: #f3f3f3;
+}
+
+.about-content {
+  width: min(100%, 1480px);
+  margin: 0 auto;
+}
+
+.about-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0;
+  color: #080808;
+  font-size: clamp(48px, 6.4vw, 96px);
+  font-weight: 400;
+  line-height: 0.99;
+  letter-spacing: -0.07em;
+}
+
+.about-heading-row {
+  display: block;
+  min-height: 1em;
+}
+
+.about-heading-row-with-image {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.3vw, 34px);
+}
+
+.about-heading-image {
+  display: block;
+  width: clamp(84px, 10.2vw, 150px);
+  height: clamp(54px, 6.3vw, 92px);
+  flex: 0 0 auto;
+  border-radius: 999px;
+  object-fit: cover;
+}
+
+.about-reveal-word {
+  display: inline-block;
+  filter: blur(var(--word-blur, 14px));
+  will-change: filter;
+}
+
+.about-reveal-letter {
+  --letter-opacity: 0;
+  --letter-blur: 18px;
+  --letter-offset: -48px;
+  display: inline-block;
+  opacity: var(--letter-opacity);
+  filter: blur(var(--letter-blur));
+  transform: translateX(var(--letter-offset));
+}
+
+.about-details {
+  width: min(65%, 900px);
+  margin: clamp(38px, 4vw, 58px) 0 0 18%;
+}
+
+.about-description {
+  margin: 0;
+  font-size: clamp(24px, 2.7vw, 40px);
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: -0.065em;
+}
+
+.about-makers-button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  gap: 12px;
+  margin-top: 30px;
+  padding: 6px 16px 6px 20px;
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  background: #050505;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 220ms ease, transform 220ms ease;
+}
+
+.about-makers-button::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: #ffcf24;
+  clip-path: circle(0 at var(--origin-x, 50%) var(--origin-y, 50%));
+  content: '';
+  transition: clip-path 1500ms cubic-bezier(0.16, 1, 0.3, 1) 100ms;
+}
+
+.about-makers-button:hover,
+.about-makers-button:focus-visible {
+  color: #111;
+  transform: translateY(-2px);
+}
+
+.about-makers-button:hover::before,
+.about-makers-button:focus-visible::before {
+  clip-path: circle(150% at var(--origin-x, 50%) var(--origin-y, 50%));
+}
+
+.about-button-label {
+  display: inline-flex;
+  height: 1.4em;
+  overflow: hidden;
+  line-height: 1.4;
+  white-space: pre;
+}
+
+.about-button-letter {
+  position: relative;
+  display: inline-block;
+  height: 1.4em;
+  overflow: hidden;
+}
+
+.about-button-letter-current,
+.about-button-letter-next {
+  display: block;
+  height: 1.4em;
+  white-space: pre;
+  transition:
+    color 180ms ease,
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.about-button-letter-next {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: #111;
+  transform: translateY(100%);
+}
+
+.about-makers-button:hover .about-button-letter-current,
+.about-makers-button:focus-visible .about-button-letter-current {
+  color: #111;
+  transform: translateY(-100%);
+}
+
+.about-makers-button:hover .about-button-letter-next,
+.about-makers-button:focus-visible .about-button-letter-next {
+  color: #111;
+  transform: translateY(0);
+}
+
+.about-maker-avatars {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  padding-left: 4px;
+}
+
+.about-maker-avatars img {
+  width: 32px;
+  height: 32px;
+  margin-left: -4px;
+  border: 2px solid #050505;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-makers-button,
+  .about-makers-button::before,
+  .about-button-letter-current,
+  .about-button-letter-next {
+    transition: none;
+  }
+
+  .about-reveal-letter {
+    opacity: 1 !important;
+    filter: none;
+    transform: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .about-section {
+    min-height: 100svh;
+    padding: 54px 22px 72px;
+  }
+
+  .about-heading {
+    font-size: clamp(42px, 10vw, 68px);
+    line-height: 1.02;
+  }
+
+  .about-heading-row-with-image {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .about-heading-row-with-image > span {
+    min-width: 0;
+  }
+
+  .about-heading-image {
+    width: clamp(64px, 18vw, 100px);
+    height: clamp(42px, 12vw, 66px);
+  }
+
+  .about-details {
+    width: 100%;
+    margin: 38px 0 0;
+  }
+
+  .about-description {
+    font-size: clamp(22px, 6vw, 32px);
+  }
+}

@@ -1,0 +1,208 @@
+.our-process-section {
+  box-sizing: border-box;
+  min-height: 100svh;
+  padding: clamp(52px, 6vw, 88px) 0 clamp(56px, 7vw, 90px);
+  overflow: hidden;
+  color: #f5f5f2;
+  background: #000;
+}
+
+.our-process-intro {
+  margin: 0 auto clamp(36px, 4vw, 58px);
+  text-align: center;
+}
+
+.our-process-eyebrow {
+  margin: 0 0 16px;
+  color: #ffcf24;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.our-process-heading {
+  margin: 0;
+  color: #f5f5f2;
+  font-size: clamp(38px, 4vw, 58px);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: -0.07em;
+}
+
+.our-process-summary {
+  margin: 14px 0 0;
+  color: #aaa9a8;
+  font-size: clamp(13px, 1.05vw, 16px);
+  line-height: 1.45;
+}
+
+.process-card-viewport {
+  width: min(100% - 64px, 1480px);
+  margin: 0 auto;
+}
+
+.process-card-curve {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(8px, 1vw, 16px);
+}
+
+.process-card {
+  --curve-y: 0px;
+  --curve-rotate: 0deg;
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: clamp(250px, 22vw, 320px);
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: clamp(14px, 1.4vw, 22px);
+  overflow: hidden;
+  border-radius: 18px;
+  color: #111;
+  background: #fff;
+  transform: translateY(var(--curve-y)) rotate(var(--curve-rotate));
+}
+
+.process-card:nth-child(1),
+.process-card:nth-child(6) {
+  --curve-y: 62px;
+  --curve-rotate: -5deg;
+}
+
+.process-card:nth-child(2),
+.process-card:nth-child(5) {
+  --curve-y: 20px;
+  --curve-rotate: -2deg;
+}
+
+.process-card:nth-child(3),
+.process-card:nth-child(4) {
+  --curve-y: 0px;
+  --curve-rotate: 1deg;
+}
+
+.process-card-yellow {
+  color: #111;
+  background: #ffcf24;
+}
+
+.process-card-dark {
+  color: #f5f5f2;
+  background: #b80303;
+}
+
+.process-reveal-ready .process-card {
+  opacity: 0;
+  filter: blur(14px);
+  transform: translate3d(100px, var(--curve-y), 0) rotate(var(--curve-rotate));
+  transition:
+    opacity 800ms ease,
+    filter 800ms ease,
+    transform 850ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--process-index) * 90ms);
+}
+
+.process-reveal-ready .process-card.is-visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: translate3d(0, var(--curve-y), 0) rotate(var(--curve-rotate));
+}
+
+.process-card-number {
+  color: inherit;
+  font-size: clamp(36px, 3.3vw, 54px);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.085em;
+}
+
+.process-card-copy {
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+.process-card-title {
+  margin: 0 0 8px;
+  padding-top: 14px;
+  border-top: 1px solid currentColor;
+  color: inherit;
+  font-size: clamp(16px, 1.35vw, 21px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+}
+
+.process-card-description {
+  margin: 0;
+  color: inherit;
+  font-size: clamp(11px, 0.85vw, 13px);
+  line-height: 1.45;
+  opacity: 0.72;
+}
+
+.process-card-detail {
+  margin: 14px 0 0;
+  padding-top: 9px;
+  border-top: 1px solid currentColor;
+  color: inherit;
+  font-size: clamp(10px, 0.75vw, 12px);
+  line-height: 1.35;
+  opacity: 0.78;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .process-card {
+    transition: none;
+  }
+
+  .process-reveal-ready .process-card {
+    opacity: 1;
+    filter: none;
+    transform: translateY(var(--curve-y)) rotate(var(--curve-rotate));
+  }
+}
+
+@media (max-width: 1100px) {
+  .process-card-viewport {
+    width: 100%;
+    overflow-x: auto;
+    padding: 0 22px 24px;
+    scrollbar-width: thin;
+    scrollbar-color: #ffcf24 #292929;
+  }
+
+  .process-card-curve {
+    width: max-content;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .process-card {
+    width: clamp(190px, 28vw, 250px);
+    min-height: 300px;
+  }
+}
+
+@media (max-width: 580px) {
+  .our-process-section {
+    padding: 64px 0 72px;
+  }
+
+  .our-process-heading {
+    font-size: clamp(36px, 9vw, 50px);
+  }
+
+  .our-process-summary {
+    max-width: 330px;
+    margin: 14px auto 0;
+    padding: 0 18px;
+  }
+
+  .process-card {
+    width: 220px;
+    min-height: 280px;
+  }
+}

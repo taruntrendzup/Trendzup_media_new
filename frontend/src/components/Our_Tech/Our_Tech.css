@@ -1,0 +1,530 @@
+.our-tech-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #f7f7f4;
+  background: #000;
+}
+
+.our-tech-background-reveal {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: var(--social-color, #000);
+  clip-path: circle(0 at var(--social-origin-x, 50%) var(--social-origin-y, 50%));
+  pointer-events: none;
+}
+
+.our-tech-section > :not(.our-tech-background-reveal) {
+  position: relative;
+  z-index: 1;
+}
+
+.our-tech-section[data-active-social] .our-tech-background-reveal {
+  animation: our-tech-color-reveal 850ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes our-tech-color-reveal {
+  from {
+    clip-path: circle(0 at var(--social-origin-x, 50%) var(--social-origin-y, 50%));
+  }
+  to {
+    clip-path: circle(150vmax at var(--social-origin-x, 50%) var(--social-origin-y, 50%));
+  }
+}
+
+.our-tech-section[data-active-social='instagram'] { --social-color: #ff00cc; }
+.our-tech-section[data-active-social='youtube'] { --social-color: #ff0000; }
+.our-tech-section[data-active-social='whatsapp'] { --social-color: #16c653; }
+.our-tech-section[data-active-social='linkedin'] { --social-color: #0a66c2; }
+.our-tech-section[data-active-social='x-social'] { --social-color: #111; }
+.our-tech-section[data-active-social='facebook'] { --social-color: #0866ff; }
+.our-tech-section[data-active-social='pinterest'] { --social-color: #e60023; }
+.our-tech-section[data-active-social='indiamart'] { --social-color: #d9232e; }
+
+.our-tech-intro {
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 72px 24px 32px;
+  text-align: center;
+}
+
+.our-tech-intro h2 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(52px, 5vw, 78px);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.06em;
+}
+
+.our-tech-intro p {
+  margin: 30px 0 0;
+  color: #ffd333;
+  font-size: clamp(16px, 1.35vw, 20px);
+  line-height: 1.45;
+}
+
+.our-tech-logo-marquee {
+  width: min(100% - 48px, 1760px);
+  min-height: 170px;
+  margin: 0 auto;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent 0, #000 4%, #000 96%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 4%, #000 96%, transparent 100%);
+}
+
+.our-tech-logo-track {
+  width: max-content;
+  min-height: 170px;
+  display: flex;
+  align-items: center;
+  gap: clamp(34px, 5.5vw, 88px);
+  padding: 12px clamp(34px, 5.5vw, 88px) 48px;
+  animation: our-tech-marquee 32s linear infinite;
+  will-change: transform;
+}
+
+.our-tech-logo-marquee:hover .our-tech-logo-track {
+  animation-play-state: paused;
+}
+
+.our-tech-logo {
+  width: clamp(62px, 5.6vw, 88px);
+  height: clamp(62px, 5.6vw, 88px);
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+}
+
+.our-tech-logo img {
+  width: clamp(44px, 4.2vw, 68px);
+  height: clamp(44px, 4.2vw, 68px);
+  object-fit: contain;
+}
+
+@keyframes our-tech-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.our-tech-reveal-ready .our-tech-reveal {
+  opacity: 0;
+  filter: blur(12px);
+  transform: translateY(20px);
+  transition: opacity 700ms ease, filter 700ms ease, transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.our-tech-reveal-ready .our-tech-reveal.is-visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+}
+
+@media (max-width: 760px) {
+  .our-tech-intro {
+    min-height: 280px;
+    padding: 56px 20px 28px;
+  }
+
+  .our-tech-intro h2 {
+    font-size: clamp(38px, 10.5vw, 54px);
+  }
+
+  .our-tech-intro p {
+    max-width: 520px;
+    margin-top: 22px;
+    font-size: 15px;
+  }
+
+  .our-tech-desktop-break {
+    display: none;
+  }
+
+  .our-tech-logo-marquee {
+    width: 100%;
+    min-height: 118px;
+  }
+
+  .our-tech-logo-track {
+    min-height: 118px;
+    gap: 32px;
+    padding: 12px 16px 28px;
+  }
+
+  .our-tech-logo {
+    width: 48px;
+    height: 48px;
+  }
+
+  .our-tech-logo img {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+.our-tech-social-section {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 960px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 80px 5%;
+  color: #050505;
+  background-color: transparent;
+  font-family: inherit;
+}
+
+.our-tech-social-heading-wrap {
+  width: min(100%, 1120px);
+  margin: 0 auto;
+  padding: clamp(72px, 12vh, 150px) 0;
+  text-align: center;
+}
+
+.our-tech-social-heading {
+  max-width: 100%;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.our-tech-social-description {
+  /* max-width: 720px; */
+  margin: clamp(24px, 3.5vh, 40px) auto 0;
+  text-align: center;
+  
+}
+
+.our-tech-social-grid-bg {
+  position: absolute;
+  z-index: -1;
+  width: min(620px, 75vw);
+  height: 390px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -44%);
+  background-image:
+    linear-gradient(to right, #000 1px, transparent 1px),
+    linear-gradient(to bottom, #000 1px, transparent 1px);
+  background-size: 28px 28px;
+  opacity: 0.62;
+  mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 85%, transparent);
+  pointer-events: none;
+}
+
+.our-tech-section[data-active-social] .our-tech-social-grid-bg {
+  opacity: 0.15;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.35) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.35) 1px, transparent 1px);
+}
+
+.our-tech-section[data-active-social] .our-tech-social-heading,
+.our-tech-section[data-active-social] .our-tech-social-description {
+  color: #fff;
+}
+
+.our-tech-section[data-active-social] .our-tech-social-heading span {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.8);
+}
+
+.our-tech-section[data-active-social] .our-tech-social-heading span::before,
+.our-tech-section[data-active-social] .our-tech-social-heading span::after {
+  background: #fff;
+}
+
+.our-tech-social-label {
+  position: absolute;
+  top: 42px;
+  left: 6%;
+  padding: 7px 15px;
+  border: 1px solid #ffc928;
+  border-radius: 50px;
+  background: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.our-tech-social-heading-wrap {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  text-align: center;
+}
+
+.our-tech-social-heading {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(34px, 4.3vw, 70px);
+  font-weight: 900;
+  line-height: 1.18;
+  letter-spacing: -0.04em;
+}
+
+.our-tech-social-heading span {
+  position: relative;
+  display: inline-block;
+  padding: 3px 9px 7px;
+  background: rgba(255, 213, 57, 0.12);
+  border-left: 4px solid #ffd333;
+  border-right: 4px solid #ffd333;
+}
+
+.our-tech-social-heading span::before,
+.our-tech-social-heading span::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffd333;
+}
+
+.our-tech-social-heading span::before { top: -9px; left: -12px; }
+.our-tech-social-heading span::after { bottom: -9px; right: -12px; }
+
+.our-tech-social-description {
+  margin: 24px 0 0;
+  color: #ffd333;
+  font-size: clamp(15px, 1.25vw, 21px);
+  line-height: 1.6;
+}
+
+.our-tech-social-icons-area {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.our-tech-social-card {
+  --float-duration: 7s;
+  --hover-rotation: 0deg;
+  position: absolute;
+  width: clamp(125px, 14vw, 215px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+  pointer-events: auto;
+}
+
+.our-tech-social-icon-face {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 25%;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  box-shadow:
+    inset 0 3px 5px rgba(255, 255, 255, 0.7),
+    inset 0 -10px 16px rgba(0, 0, 0, 0.18),
+    0 18px 26px rgba(0, 0, 0, 0.2),
+    0 4px 8px rgba(0, 0, 0, 0.12);
+  transform: rotate(var(--hover-rotation));
+  animation: our-tech-social-float var(--float-duration) ease-in-out infinite;
+  transition: filter 0.4s ease, box-shadow 0.45s ease, transform 0.45s ease;
+  will-change: transform;
+}
+
+.our-tech-social-icon-face::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.42), transparent 48%);
+  pointer-events: none;
+}
+
+.our-tech-social-icon-face::after {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--social-hover-fill, transparent);
+  opacity: 0;
+  transform: scale(0.7);
+  transition: opacity 450ms ease, transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.our-tech-social-card:hover .our-tech-social-icon-face::after,
+.our-tech-social-card:focus-visible .our-tech-social-icon-face::after {
+  opacity: 0.2;
+  transform: scale(1);
+}
+
+.our-tech-social-card:nth-child(even) .our-tech-social-icon-face { animation-delay: -2.7s; }
+.our-tech-social-card:nth-child(3n) .our-tech-social-icon-face { animation-delay: -4.2s; }
+
+@keyframes our-tech-social-float {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--hover-rotation)); }
+  50% { transform: translate3d(0, -13px, 0) rotate(calc(var(--hover-rotation) + 2deg)); }
+}
+
+.our-tech-social-card:hover .our-tech-social-icon-face,
+.our-tech-social-card:focus-visible .our-tech-social-icon-face {
+  animation-name: none;
+  filter: brightness(1.06);
+  box-shadow:
+    inset 0 4px 7px rgba(255, 255, 255, 0.78),
+    inset 0 -12px 18px rgba(0, 0, 0, 0.2),
+    0 32px 42px rgba(0, 0, 0, 0.3),
+    0 10px 18px rgba(0, 0, 0, 0.18);
+  transform: translateY(-12px) scale(1.08) rotate(0deg);
+}
+
+.our-tech-social-icon-mark {
+  display: grid;
+  place-items: center;
+  width: 74%;
+  height: 74%;
+  color: #fff;
+  transition: opacity 0.35s ease, transform 0.45s ease;
+}
+
+.our-tech-social-icon-mark svg {
+  position: relative;
+  z-index: 1;
+  width: 70%;
+  height: 70%;
+  overflow: visible;
+  fill: currentColor;
+  stroke: none;
+  filter:
+    drop-shadow(0 3px 2px rgba(0, 0, 0, 0.28))
+    drop-shadow(0 10px 10px rgba(0, 0, 0, 0.16));
+}
+
+.our-tech-social-icon-mark img {
+  position: relative;
+  z-index: 1;
+  width: 78%;
+  height: 78%;
+  object-fit: contain;
+  border-radius: 22%;
+  filter:
+    drop-shadow(0 3px 2px rgba(0, 0, 0, 0.28))
+    drop-shadow(0 10px 10px rgba(0, 0, 0, 0.16));
+}
+
+.our-tech-social-icon-mark .whatsapp-phone { fill: #fff; stroke: none; }
+
+.our-tech-social-card.instagram .our-tech-social-icon-face {
+  --social-hover-fill: #e1306c;
+  background: linear-gradient(140deg, #793df0 0%, #e1306c 38%, #ff713e 70%, #ffbf44 100%);
+}
+.our-tech-social-card.instagram .our-tech-social-icon-mark,
+.our-tech-social-card.whatsapp .our-tech-social-icon-mark,
+.our-tech-social-card.linkedin .our-tech-social-icon-mark,
+.our-tech-social-card.x-social .our-tech-social-icon-mark,
+.our-tech-social-card.facebook .our-tech-social-icon-mark,
+.our-tech-social-card.pinterest .our-tech-social-icon-mark { color: #fff; }
+
+.our-tech-social-card.youtube .our-tech-social-icon-face {
+  --social-hover-fill: #ff0000;
+  background: linear-gradient(145deg, #fff 0%, #f8f8f8 58%, #e6e6e6 100%);
+  border-color: #e3e3e3;
+}
+.our-tech-social-card.youtube .our-tech-social-icon-mark { color: #ff0000; }
+
+.our-tech-social-card.whatsapp .our-tech-social-icon-face { --social-hover-fill: #16c653; background: linear-gradient(145deg, #39ff58, #00c92f 65%, #009b24); }
+.our-tech-social-card.linkedin .our-tech-social-icon-face { --social-hover-fill: #0a66c2; background: #0A66C2; }
+.our-tech-social-card.x-social .our-tech-social-icon-face { --social-hover-fill: #111; background: linear-gradient(145deg, #343434, #050505 75%); }
+.our-tech-social-card.facebook .our-tech-social-icon-face { --social-hover-fill: #0866ff; background: linear-gradient(145deg, #42a8ff, #0866ff 75%, #1543cf); }
+.our-tech-social-card.pinterest .our-tech-social-icon-face { --social-hover-fill: #e60023; background: #E60023; }
+.our-tech-social-card.indiamart .our-tech-social-icon-face { --social-hover-fill: #d9232e; background: linear-gradient(145deg, #fff, #f3f3f3 58%, #dedede); }
+.our-tech-social-card.indiamart .our-tech-social-icon-mark img { width: 84%; height: 84%; }
+
+.linkedin-mark { font-size: clamp(58px, 8vw, 112px); font-weight: 900; letter-spacing: -0.09em; }
+.x-mark { font-size: clamp(65px, 8vw, 112px); font-weight: 300; }
+.facebook-mark { font-family: Arial, sans-serif; font-size: clamp(100px, 12vw, 160px); font-weight: 900; transform: translateY(12%); }
+.pinterest-mark { font-family: Georgia, serif; font-size: clamp(90px, 10vw, 140px); font-weight: 900; font-style: italic; }
+.indiamart-mark { display: flex; flex-direction: column; align-items: center; color: #fff; }
+.indiamart-mark b { font-size: clamp(62px, 7.5vw, 100px); line-height: 0.95; }
+.indiamart-mark strong { font-size: clamp(15px, 1.8vw, 25px); }
+
+.our-tech-social-tooltip {
+  position: absolute;
+  bottom: -32px;
+  left: 50%;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 5px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.our-tech-social-card:hover .our-tech-social-tooltip,
+.our-tech-social-card:focus-visible .our-tech-social-tooltip { opacity: 1; transform: translate(-50%, 0); }
+
+.our-tech-social-card-1 { top: 22%; left: 2%; --hover-rotation: -9deg; }
+.our-tech-social-card-2 { top: 11%; left: 27%; --hover-rotation: 12deg; }
+.our-tech-social-card-3 { top: 10%; left: 53%; --hover-rotation: -5deg; }
+.our-tech-social-card-4 { top: 17%; right: 3%; --hover-rotation: 10deg; }
+.our-tech-social-card-5 { bottom: 11%; left: 6%; --hover-rotation: 8deg; }
+.our-tech-social-card-6 { bottom: 4%; left: 33%; --hover-rotation: -7deg; }
+.our-tech-social-card-7 { bottom: 13%; left: 60%; --hover-rotation: 6deg; }
+.our-tech-social-card-8 { bottom: 6%; right: 3%; --hover-rotation: -10deg; }
+
+@media (max-width: 760px) {
+  .our-tech-social-section { min-height: 620px; padding: 70px 16px; }
+  .our-tech-social-label { top: 24px; left: 20px; }
+  .our-tech-social-heading { font-size: clamp(34px, 10vw, 48px); }
+  .our-tech-social-heading-wrap { padding: 150px 0; }
+  .our-tech-social-description { margin-top: 24px; }
+  .our-tech-social-card { width: clamp(70px, 20vw, 110px); }
+  .our-tech-social-card-1 { top: 18%; left: 3%; }
+  .our-tech-social-card-2 { top: 16%; left: 28%; }
+  .our-tech-social-card-3 { top: 18%; left: 54%; }
+  .our-tech-social-card-4 { top: 18%; right: 2%; }
+  .our-tech-social-card-5 { bottom: 8%; left: 4%; }
+  .our-tech-social-card-6 { bottom: 5%; left: 29%; }
+  .our-tech-social-card-7 { bottom: 8%; left: 55%; }
+  .our-tech-social-card-8 { bottom: 5%; right: 2%; }
+  .our-tech-social-description { font-size: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .our-tech-logo-track,
+  .our-tech-reveal-ready .our-tech-reveal,
+  .our-tech-background-reveal,
+  .our-tech-social-icon-face,
+  .our-tech-social-icon-face::after {
+    transition: none;
+  }
+
+  .our-tech-section[data-active-social] .our-tech-background-reveal {
+    clip-path: circle(150vmax at var(--social-origin-x, 50%) var(--social-origin-y, 50%));
+    animation: none;
+  }
+
+  .our-tech-logo-track,
+  .our-tech-social-icon-face {
+    animation: none;
+  }
+
+  .our-tech-reveal-ready .our-tech-reveal {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
